@@ -1,0 +1,12 @@
+{
+  "name": "Cookfeed",
+  "short_name": "Cookfeed",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#12100f",
+  "theme_color": "#161311",
+  "icons": [
+    { "src": "/static/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

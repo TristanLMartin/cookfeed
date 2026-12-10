@@ -1,0 +1,37 @@
+name: cookfeed
+services:
+  cookfeed:
+    build: .
+    image: cookfeed:local
+    container_name: cookfeed
+    restart: unless-stopped
+    ports:
+      # Loopback only by default; set COOKFEED_BIND=0.0.0.0 (or a LAN IP) in
+      # .env to reach it from other machines without a reverse proxy.
+      - "${COOKFEED_BIND:-127.0.0.1}:${COOKFEED_PORT:-8000}:8000"
+    environment:
+      # Reached over the shared Docker network, so Mealie needn't be public.
+      MEALIE_URL: ${MEALIE_URL:-http://mealie:9000}
+      # Used only for deep links the phone's browser opens.
+      MEALIE_PUBLIC_URL: ${MEALIE_PUBLIC_URL:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      MAX_PHOTO_MB: ${MAX_PHOTO_MB:-15}
+      LOGIN_MAX_ATTEMPTS: ${LOGIN_MAX_ATTEMPTS:-10}
+      LOGIN_WINDOW_SECONDS: ${LOGIN_WINDOW_SECONDS:-300}
+      # Proxies whose X-Forwarded-For uvicorn trusts for the client IP.
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    networks:
+      - default
+      - mealie
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      # Uploads larger than 1 MB spool here while a post is in flight.
+      - /tmp:rw,nosuid,nodev,size=64m
+
+networks:
+  mealie:
+    external: true
+    name: ${MEALIE_NETWORK:-mealie_default}

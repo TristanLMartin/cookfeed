@@ -1,0 +1,7 @@
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+tests/
+requirements-dev.txt
+.git

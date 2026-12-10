@@ -1,0 +1,175 @@
+:root {
+  --bg: #12100f;
+  --card: #1d1917;
+  --line: #2e2825;
+  --text: #f3ede8;
+  --muted: #a2968d;
+  --accent: #e87c3a;
+  --danger: #ff6b5e;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 ui-rounded, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+[hidden] { display: none !important; }
+
+.muted { color: var(--muted); }
+.error { color: var(--danger); font-size: .9rem; margin-top: .6rem; }
+
+.brand { font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em; }
+.brand.small { font-size: 1.15rem; }
+
+/* ---------- login ---------- */
+#login { display: grid; place-items: center; min-height: 100dvh; padding: 1.5rem; }
+.login-box { width: 100%; max-width: 22rem; }
+.login-box p { margin: .3rem 0 1.4rem; }
+
+input, textarea {
+  width: 100%;
+  padding: .85rem 1rem;
+  margin-bottom: .7rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  color: var(--text);
+  font: inherit;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+textarea { resize: none; }
+
+button { font: inherit; cursor: pointer; }
+
+.primary {
+  width: 100%;
+  padding: .9rem;
+  background: var(--accent);
+  color: #1a0f06;
+  font-weight: 700;
+  border: 0;
+  border-radius: .8rem;
+}
+.primary.small { width: auto; padding: .5rem 1.1rem; border-radius: 2rem; }
+.primary:disabled { opacity: .55; }
+
+.link { background: none; border: 0; color: var(--muted); padding: .5rem; }
+
+/* ---------- feed ---------- */
+header {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .7rem 1rem;
+  padding-top: calc(.7rem + env(safe-area-inset-top, 0px));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: .8rem .8rem calc(6.5rem + var(--safe-b));
+  display: grid;
+  gap: .9rem;
+}
+
+.post {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  overflow: hidden;
+}
+
+/* Photo leads the card — this is the whole point of the feed. */
+.post img.shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #0c0a09;
+}
+
+.post .body { padding: .8rem .95rem 1rem; }
+
+.who { display: flex; align-items: center; gap: .55rem; margin-bottom: .4rem; }
+.who img, .who .dot {
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  object-fit: cover; background: var(--line); flex: none;
+}
+.who .dot { display: grid; place-items: center; font-size: .8rem; color: var(--muted); }
+.who b { font-weight: 650; }
+.who time { margin-left: auto; color: var(--muted); font-size: .8rem; }
+
+.recipe {
+  display: inline-block;
+  margin-bottom: .35rem;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+.msg { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.empty { text-align: center; color: var(--muted); padding: 4rem 1rem; }
+
+/* ---------- fab ---------- */
+.fab {
+  position: fixed;
+  right: 1.1rem;
+  bottom: calc(1.1rem + var(--safe-b));
+  width: 4rem; height: 4rem;
+  display: grid; place-items: center;
+  background: var(--accent);
+  color: #1a0f06;
+  border-radius: 50%;
+  box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.5);
+  cursor: pointer;
+}
+.fab:active { transform: scale(.94); }
+
+/* ---------- compose sheet ---------- */
+.sheet {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--bg);
+  overflow-y: auto;
+}
+.sheet-inner {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: .9rem .9rem calc(2rem + var(--safe-b));
+  padding-top: calc(.9rem + env(safe-area-inset-top, 0px));
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .8rem; margin-bottom: .9rem;
+}
+#preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  background: var(--card);
+  margin-bottom: .9rem;
+}
+
+.picks { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .9rem; }
+.pick {
+  padding: .6rem .9rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--text);
+}
+.pick[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a0f06;
+  font-weight: 650;
+}
